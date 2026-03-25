@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mandi Bazaar — India's Fruit & Vegetable Market</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --saffron-light: #FF8C2A;
+    --green: #1B7A2E;
+    --green-light: #2EA84A;
+    --cream: #FFF8F0;
+    --warm-white: #FFFDF9;
+    --text: #1A120B;
+    --text-soft: #5C4A3A;
+    --card-bg: #FFFFFF;
+    --border: #F0E4D4;
+    --gold: #E8A020;
+    --red: #C0392B;
+    --blue: #1565C0;
+    --purple: #6A1B9A;
+    --shadow: 0 4px 24px rgba(255,107,0,0.10);
+    --shadow-hover: 0 8px 32px rgba(255,107,0,0.20);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  /* TOP BAR */
+  .topbar {
+    background: var(--green);
+    color: #fff;
+    font-size: 12px;
+    text-align: center;
+    padding: 6px 16px;
+    letter-spacing: 0.5px;
+  }
+  /* HEADER */
+  header {
+    background: var(--warm-white);
+    border-bottom: 3px solid var(--saffron);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  .header-inner {
+    max-width: 1200px; margin: auto;
+    display: flex; align-items: center; gap: 16px;
+    padding: 12px 20px;
+  }
+  .logo {
+    font-family: 'Baloo 2', cursive;
+    font-size: 28px; font-weight: 800;
+    color: var(--saffron); line-height: 1;
+    text-decoration: none;
+  }
+  .logo span { color: var(--green); }
+  .logo small {
+    display: block; font-size: 11px; font-weight: 600;
+    color: var(--text-soft); letter-spacing: 1px;
+  }
+  .search-wrap {
+    flex: 1; display: flex; max-width: 540px;
+    border: 2px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    background: var(--cream);
+    transition: border-color 0.2s;
+  }
+  .search-wrap:focus-within { border-color: var(--saffron); }
+  .search-wrap input {
+    flex: 1; border: none; background: transparent;
+    padding: 10px 16px; font-size: 14px; outline: none;
+    font-family: 'Noto Sans', sans-serif;
+  }
+  .search-wrap button {
+    background: var(--saffron); border: none; cursor: pointer;
+    padding: 0 18px; color: #fff; font-size: 18px;
+    transition: background 0.2s;
+  }
+  .search-wrap button:hover { background: var(--saffron-light); }
+  .header-actions { display: flex; gap: 8px; margin-left: auto; }
+  .btn-icon {
+    background: none; border: 2px solid var(--border);
+    border-radius: 10px; padding: 8px 14px; cursor: pointer;
+    font-size: 18px; position: relative; transition: all 0.2s;
+    display: flex; align-items: center; gap: 6px;
+    font-family: 'Noto Sans', sans-serif; font-size: 13px; font-weight: 600;
+    color: var(--text);
+  }
+  .btn-icon:hover { border-color: var(--saffron); color: var(--saffron); }
+  .badge {
+    position: absolute; top: -6px; right: -6px;
+    background: var(--saffron); color: #fff;
+    border-radius: 50%; width: 18px; height: 18px;
+    font-size: 11px; display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+  }
+  /* NAV */
+  nav {
+    background: var(--green);
+    overflow-x: auto;
+  }
+  .nav-inner {
+    max-width: 1200px; margin: auto;
+    display: flex; gap: 0; padding: 0 20px;
+  }
+  .nav-inner a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none; padding: 12px 18px;
+    font-size: 13px; font-weight: 600; white-space: nowrap;
+    transition: all 0.2s; border-bottom: 3px solid transparent;
+  }
+  .nav-inner a:hover, .nav-inner a.active {
+    color: #fff; border-bottom-color: var(--gold);
+  }
+  /* HERO BANNER */
+  .hero {
+    background: linear-gradient(135deg, #1B7A2E 0%, #2EA84A 50%, #FF6B00 100%);
+    padding: 48px 20px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: "🌿🍅🥭🍋🥕🌽🍇🥦";
+    position: absolute; font-size: 80px; opacity: 0.08;
+    top: -20px; right: -20px; line-height: 1; letter-spacing: 8px;
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+  }
+  .hero h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 40px; font-weight: 800; color: #fff;
+    line-height: 1.2;
+  }
+  .hero h1 em { color: var(--gold); font-style: normal; }
+  .hero p { color: rgba(255,255,255,0.9); margin: 12px 0 24px; font-size: 16px; }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    background: #fff; color: var(--green);
+    border: none; border-radius: 12px;
+    padding: 12px 28px; font-weight: 700; font-size: 15px;
+    cursor: pointer; transition: all 0.2s;
+    font-family: 'Baloo 2', cursive;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+  .btn-secondary {
+    background: transparent; color: #fff;
+    border: 2px solid rgba(255,255,255,0.7);
+    border-radius: 12px; padding: 12px 28px;
+    font-weight: 700; font-size: 15px; cursor: pointer;
+    transition: all 0.2s; font-family: 'Baloo 2', cursive;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 16px; padding: 20px;
+    color: #fff; text-align: center;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .stat-card .num {
+    font-family: 'Baloo 2', cursive;
+    font-size: 32px; font-weight: 800; color: var(--gold);
+  }
+  .stat-card p { font-size: 13px; opacity: 0.9; }
+  /* MAIN CONTENT */
+  main { max-width: 1200px; margin: auto; padding: 32px 20px; }
+  /* SECTION HEADERS */
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 22px; font-weight: 700; color: var(--text);
+  }
+  .section-title span {
+    display: inline-block; width: 6px; height: 24px;
+    background: var(--saffron); border-radius: 3px;
+    margin-right: 10px; vertical-align: middle;
+  }
+  .see-all {
+    color: var(--saffron); text-decoration: none;
+    font-size: 13px; font-weight: 600;
+  }
+  /* CATEGORY CHIPS */
+  .categories {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 32px;
+  }
+  .cat-chip {
+    background: var(--card-bg);
+    border: 2px solid var(--border);
+    border-radius: 50px; padding: 10px 20px;
+    cursor: pointer; transition: all 0.2s;
+    font-size: 14px; font-weight: 600;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: var(--shadow);
+  }
+  .cat-chip:hover, .cat-chip.active {
+    border-color: var(--saffron); color: var(--saffron);
+    background: #FFF3E8;
+  }
+  .cat-chip .emoji { font-size: 20px; }
+  /* PRODUCT GRID */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px; margin-bottom: 48px;
+  }
+  .product-card {
+    background: var(--card-bg);
+    border-radius: 16px; overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.3s; cursor: pointer;
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--saffron);
+  }
+  .product-badge {
+    position: absolute; top: 10px; left: 10px;
+    background: var(--red); color: #fff;
+    border-radius: 6px; padding: 3px 8px;
+    font-size: 11px; font-weight: 700;
+  }
+  .product-badge.organic { background: var(--green); }
+  .product-badge.trending { background: var(--gold); color: var(--text); }
+  .product-img {
+    height: 130px; display: flex; align-items: center;
+    justify-content: center; font-size: 64px;
+    background: linear-gradient(135deg, #F9F3EC, #F0E8DC);
+  }
+  .product-info { padding: 14px; }
+  .product-name {
+    font-weight: 700; font-size: 15px; margin-bottom: 4px;
+  }
+  .product-origin {
+    font-size: 12px; color: var(--text-soft); margin-bottom: 8px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .product-price {
+    font-family: 'Baloo 2', cursive;
+    font-size: 20px; font-weight: 800; color: var(--saffron);
+  }
+  .product-price small {
+    font-size: 12px; font-weight: 400;
+    color: var(--text-soft); font-family: 'Noto Sans', sans-serif;
+  }
+  .product-price .mrp {
+    font-size: 13px; color: var(--text-soft);
+    text-decoration: line-through; font-weight: 400; margin-left: 6px;
+  }
+  .add-btn {
+    width: 100%; margin-top: 10px;
+    background: var(--green); color: #fff;
+    border: none; border-radius: 8px; padding: 8px;
+    font-weight: 700; font-size: 14px; cursor: pointer;
+    transition: background 0.2s; font-family: 'Noto Sans', sans-serif;
+  }
+  .add-btn:hover { background: var(--green-light); }
+  /* MANDI RATES TABLE */
+  .mandi-section { margin-bottom: 48px; }
+  .mandi-table-wrap {
+    background: var(--card-bg); border-radius: 16px;
+    overflow: hidden; box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  table { width: 100%; border-collapse: collapse; }
+  thead { background: var(--green); color: #fff; }
+  thead th {
+    padding: 14px 16px; text-align: left;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
+  }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background 0.2s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #FFF3E8; }
+  tbody td { padding: 12px 16px; font-size: 14px; }
+  .price-up { color: var(--red); font-weight: 700; }
+  .price-down { color: var(--green); font-weight: 700; }
+  .price-stable { color: var(--gold); font-weight: 700; }
+  /* WEATHER STRIP */
+  .weather-strip {
+    background: linear-gradient(135deg, #1565C0, #0D47A1);
+    border-radius: 16px; padding: 20px 28px;
+    display: flex; gap: 24px; align-items: center;
+    margin-bottom: 32px; flex-wrap: wrap;
+    box-shadow: var(--shadow);
+  }
+  .weather-strip .city {
+    color: rgba(255,255,255,0.7); font-size: 13px;
+  }
+  .weather-strip .temp {
+    color: #fff; font-size: 28px; font-weight: 700;
+    font-family: 'Baloo 2', cursive;
+  }
+  .weather-card {
+    background: rgba(255,255,255,0.12);
+    border-radius: 12px; padding: 12px 20px;
+    color: #fff; text-align: center;
+  }
+  .weather-card .label { font-size: 12px; opacity: 0.8; }
+  .weather-card .val { font-size: 16px; font-weight: 700; }
+  /* SELLER SECTION */
+  .seller-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px; margin-bottom: 48px;
+  }
+  .seller-card {
+    background: var(--card-bg);
+    border-radius: 16px; padding: 20px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .seller-card:hover {
+    transform: translateY(-4px); box-shadow: var(--shadow-hover);
+  }
+  .seller-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .seller-avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+  }
+  .seller-name { font-weight: 700; font-size: 16px; }
+  .seller-loc { font-size: 12px; color: var(--text-soft); }
+  .seller-rating { color: var(--gold); font-size: 13px; }
+  .seller-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag {
+    background: #F0F9F1; color: var(--green);
+    border-radius: 6px; padding: 3px 10px;
+    font-size: 12px; font-weight: 600; border: 1px solid #C8E6C9;
+  }
+  /* STATE SELECTOR */
+  .state-selector {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px;
+  }
+  .state-btn {
+    padding: 8px 16px; border-radius: 8px;
+    border: 2px solid var(--border); background: var(--card-bg);
+    cursor: pointer; font-size: 13px; font-weight: 600;
+    transition: all 0.2s; font-family: 'Noto Sans', sans-serif;
+  }
+  .state-btn:hover, .state-btn.active {
+    border-color: var(--saffron); color: var(--saffron); background: #FFF3E8;
+  }
+  /* FEATURES SECTION */
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px; margin-bottom: 48px;
+  }
+  .feature-card {
+    background: var(--card-bg);
+    border-radius: 16px; padding: 24px 20px;
+    box-shadow: var(--shadow); border: 1px solid var(--border);
+    text-align: center;
+  }
+  .feature-icon { font-size: 40px; margin-bottom: 12px; }
+  .feature-title { font-family: 'Baloo 2', cursive; font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+  .feature-desc { font-size: 13px; color: var(--text-soft); line-height: 1.5; }
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6); z-index: 1000;
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--card-bg); border-radius: 20px;
+    padding: 32px; max-width: 480px; width: 90%;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.3);
+    position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    background: none; border: none; font-size: 24px; cursor: pointer;
+    color: var(--text-soft);
+  }
+  .modal h2 { font-family: 'Baloo 2', cursive; font-size: 24px; margin-bottom: 20px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 10px 14px;
+    border: 2px solid var(--border); border-radius: 10px;
+    font-size: 14px; outline: none; transition: border 0.2s;
+    font-family: 'Noto Sans', sans-serif;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--saffron);
+  }
+  .btn-submit {
+    background: var(--saffron); color: #fff;
+    border: none; border-radius: 12px; padding: 13px;
+    width: 100%; font-size: 16px; font-weight: 700;
+    cursor: pointer; transition: background 0.2s;
+    font-family: 'Baloo 2', cursive;
+  }
+  .btn-submit:hover { background: var(--saffron-light); }
+  /* CART DRAWER */
+  .cart-drawer {
+    position: fixed; right: -400px; top: 0; bottom: 0;
+    width: 380px; background: var(--warm-white);
+    box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+    z-index: 200; transition: right 0.3s; padding: 24px;
+    overflow-y: auto;
+  }
+  .cart-drawer.open { right: 0; }
+  .cart-title {
+    font-family: 'Baloo 2', cursive; font-size: 22px; font-weight: 700;
+    margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .cart-items { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+  .cart-item {
+    display: flex; gap: 14px; align-items: center;
+    background: var(--card-bg); border-radius: 12px; padding: 12px;
+    box-shadow: var(--shadow);
+  }
+  .cart-item-emoji { font-size: 36px; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 700; font-size: 15px; }
+  .cart-item-price { color: var(--saffron); font-weight: 700; }
+  .qty-controls { display: flex; align-items: center; gap: 10px; }
+  .qty-btn {
+    background: var(--border); border: none; border-radius: 6px;
+    width: 28px; height: 28px; cursor: pointer; font-size: 16px; font-weight: 700;
+    transition: background 0.2s;
+  }
+  .qty-btn:hover { background: var(--saffron); color: #fff; }
+  .cart-total {
+    background: var(--green); color: #fff;
+    border-radius: 14px; padding: 20px;
+    text-align: center;
+  }
+  .cart-total .total-amt {
+    font-family: 'Baloo 2', cursive;
+    font-size: 28px; font-weight: 800; margin: 8px 0;
+  }
+  /* FOOTER */
+  footer {
+    background: var(--text); color: rgba(255,255,255,0.8);
+    padding: 48px 20px 24px;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px;
+  }
+  .footer-brand .logo { color: var(--saffron); }
+  .footer-brand p { font-size: 14px; margin-top: 12px; line-height: 1.7; }
+  .footer-col h4 {
+    font-family: 'Baloo 2', cursive; font-size: 16px; font-weight: 700;
+    color: #fff; margin-bottom: 14px;
+  }
+  .footer-col a {
+    display: block; color: rgba(255,255,255,0.7);
+    text-decoration: none; font-size: 13px; margin-bottom: 8px;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--saffron); }
+  .footer-bottom {
+    max-width: 1200px; margin: 32px auto 0;
+    padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center; font-size: 13px; color: rgba(255,255,255,0.5);
+  }
+  .tabs { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin-bottom: 24px; }
+  .tab {
+    padding: 10px 24px; cursor: pointer; font-weight: 600; font-size: 14px;
+    border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.2s;
+    color: var(--text-soft);
+  }
+  .tab.active { color: var(--saffron); border-bottom-color: var(--saffron); }
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--green); color: #fff; border-radius: 12px;
+    padding: 14px 28px; font-weight: 700; font-size: 15px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2); z-index: 9999;
+    transition: transform 0.3s; white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  @media (max-width: 768px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .header-inner { flex-wrap: wrap; }
+    .search-wrap { order: 3; width: 100%; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">🇮🇳 Fresh from Farm to Your Doorstep • Covering all 28 States & 8 UTs • Free Delivery on ₹500+ Orders</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">Mandi<span>Bazaar</span><small>मंडी बाज़ार — INDIA</small></a>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Search tomatoes, mangoes, spinach…" oninput="liveSearch()" />
+      <button onclick="doSearch()">🔍</button>
+    </div>
+    <div class="header-actions">
+      <button class="btn-icon" onclick="openModal('locationModal')">📍 <span id="cityName">Delhi</span></button>
+      <button class="btn-icon" onclick="openModal('loginModal')">👤 Login</button>
+      <button class="btn-icon" onclick="toggleCart()">🛒 Cart <span class="badge" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="active" onclick="showSection('home',this)">🏠 Home</a>
+    <a href="#" onclick="showSection('fruits',this)">🍎 Fruits</a>
+    <a href="#" onclick="showSection('vegetables',this)">🥦 Vegetables</a>
+    <a href="#" onclick="showSection('mandi',this)">📊 Mandi Rates</a>
+    <a href="#" onclick="showSection('sellers',this)">🏪 Sellers</a>
+    <a href="#" onclick="showSection('orders',this)">📦 My Orders</a>
+    <a href="#" onclick="showSection('sell',this)">💰 Sell on Mandi</a>
+  </div>
+</nav>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-title">
+    🛒 Your Cart
+    <button style="background:none;border:none;font-size:22px;cursor:pointer;" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <p style="color:var(--text-soft);text-align:center;padding:20px;">Cart is empty. Start adding fresh produce!</p>
+  </div>
+  <div class="cart-total" id="cartTotal" style="display:none;">
+    <p>Total Amount</p>
+    <div class="total-amt" id="totalAmt">₹0</div>
+    <button class="btn-primary" style="background:#fff;color:var(--green);width:100%;margin-top:12px;" onclick="checkout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <!-- HOME SECTION -->
+  <div id="section-home">
+    <!-- HERO -->
+    <div class="hero" style="margin: -32px -20px 32px; border-radius: 0;">
+      <div class="hero-inner">
+        <div>
+          <h1>India's Largest<br><em>Fresh Produce</em><br>Marketplace</h1>
+          <p>Farm-direct fruits & vegetables from 600+ mandis across India. No middlemen. Best prices guaranteed.</p>
+          <div class="hero-btns">
+            <button class="btn-primary" onclick="showSection('fruits',null)">🍎 Shop Now</button>
+            <button class="btn-secondary" onclick="openModal('sellerModal')">Become a Seller</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card"><div class="num">2.4L+</div><p>Registered Farmers</p></div>
+          <div class="stat-card"><div class="num">600+</div><p>Mandi Connections</p></div>
+          <div class="stat-card"><div class="num">28</div><p>States Covered</p></div>
+          <div class="stat-card"><div class="num">₹12Cr+</div><p>Daily Transactions</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEATHER -->
+    <div class="weather-strip">
+      <div>
+        <div class="city" id="weatherCity">📍 Delhi, India</div>
+        <div class="temp">🌤 34°C</div>
+        <div style="color:rgba(255,255,255,0.7);font-size:12px;">Good weather for farming</div>
+      </div>
+      <div class="weather-card"><div class="label">Humidity</div><div class="val">58%</div></div>
+      <div class="weather-card"><div class="label">Wind</div><div class="val">12 km/h</div></div>
+      <div class="weather-card"><div class="label">Rainfall</div><div class="val">0 mm</div></div>
+      <div class="weather-card"><div class="label">UV Index</div><div class="val">High</div></div>
+      <div style="margin-left:auto;color:rgba(255,255,255,0.8);font-size:13px;">
+        ⚠️ Tomato prices may rise this week due to low rainfall in Nasik region
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="section-header"><div class="section-title"><span></span>Shop by Category</div></div>
+    <div class="categories">
+      <div class="cat-chip active" onclick="filterCat('all',this)"><span class="emoji">🛒</span> All Items</div>
+      <div class="cat-chip" onclick="filterCat('fruit',this)"><span class="emoji">🍎</span> Fruits</div>
+      <div class="cat-chip" onclick="filterCat('vegetable',this)"><span class="emoji">🥦</span> Vegetables</div>
+      <div class="cat-chip" onclick="filterCat('leafy',this)"><span class="emoji">🥬</span> Leafy Greens</div>
+      <div class="cat-chip" onclick="filterCat('exotic',this)"><span class="emoji">🌶️</span> Exotic</div>
+      <div class="cat-chip" onclick="filterCat('organic',this)"><span class="emoji">🌿</span> Organic</div>
+      <div class="cat-chip" onclick="filterCat('dry',this)"><span class="emoji">🌰</span> Dry Fruits</div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="section-header">
+      <div class="section-title"><span></span>Today's Fresh Arrivals</div>
+      <a href="#" class="see-all" onclick="showSection('fruits',null)">See all →</a>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+
+    <!-- FEATURES -->
+    <div class="section-header"><div class="section-title"><span></span>Why Choose Mandi Bazaar?</div></div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">🚜</div><div class="feature-title">Farm Direct</div><div class="feature-desc">Direct from 2.4L+ verified farmers across India. No middlemen, pure freshness.</div></div>
+      <div class="feature-card"><div class="feature-icon">💸</div><div class="feature-title">Best Prices</div><div class="feature-desc">Real-time mandi rates. Never overpay. Updated every 2 hours from 600+ APMCs.</div></div>
+      <div class="feature-card"><div class="feature-icon">🌡️</div><div class="feature-title">Cold Chain</div><div class="feature-desc">Temperature-controlled logistics from farm to your doorstep, preserving freshness.</div></div>
+      <div class="feature-card"><div class="feature-icon">🇮🇳</div><div class="feature-title">Pan India</div><div class="feature-desc">Delivery across all 28 states and 8 Union Territories. Even remote areas covered.</div></div>
+      <div class="feature-card"><div class="feature-icon">📱</div><div class="feature-title">Vernacular Support</div><div class="feature-desc">Available in Hindi, Tamil, Telugu, Bengali, Marathi, Kannada and 12 more languages.</div></div>
+      <div class="feature-card"><div class="feature-icon">🤝</div><div class="feature-title">FPO Connect</div><div class="feature-desc">Integrated with Farmer Producer Organisations for bulk buying and group deals.</div></div>
+    </div>
+  </div>
+
+  <!-- MANDI RATES SECTION -->
+  <div id="section-mandi" style="display:none;">
+    <div class="section-header">
+      <div class="section-title"><span></span>Live Mandi Rates — APMC Dashboard</div>
+    </div>
+    <div class="tabs">
+      <div class="tab active" onclick="switchTab('today',this)">Today's Rates</div>
+      <div class="tab" onclick="switchTab('weekly',this)">Weekly Trend</div>
+      <div class="tab" onclick="switchTab('comparison',this)">State Comparison</div>
+    </div>
+    <div class="state-selector">
+      <button class="state-btn active" onclick="filterState('all',this)">All India</button>
+      <button class="state-btn" onclick="filterState('UP',this)">Uttar Pradesh</button>
+      <button class="state-btn" onclick="filterState('MH',this)">Maharashtra</button>
+      <button class="state-btn" onclick="filterState('KA',this)">Karnataka</button>
+      <button class="state-btn" onclick="filterState('AP',this)">Andhra Pradesh</button>
+      <button class="state-btn" onclick="filterState('MP',this)">Madhya Pradesh</button>
+      <button class="state-btn" onclick="filterState('RJ',this)">Rajasthan</button>
+      <button class="state-btn" onclick="filterState('GJ',this)">Gujarat</button>
+    </div>
+    <div class="mandi-section">
+      <div class="mandi-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Commodity</th>
+              <th>Market (APMC)</th>
+              <th>State</th>
+              <th>Min Price (₹/qt)</th>
+              <th>Max Price (₹/qt)</th>
+              <th>Modal Price</th>
+              <th>Change</th>
+              <th>Updated</th>
+            </tr>
+          </thead>
+          <tbody id="mandiTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- SELLERS SECTION -->
+  <div id="section-sellers" style="display:none;">
+    <div class="section-header">
+      <div class="section-title"><span></span>Verified Sellers & Farmers</div>
+      <button class="btn-primary" onclick="openModal('sellerModal')" style="font-size:13px;padding:8px 16px;">+ Register as Seller</button>
+    </div>
+    <div class="seller-grid" id="sellerGrid"></div>
+  </div>
+
+  <!-- FRUITS SECTION -->
+  <div id="section-fruits" style="display:none;">
+    <div class="section-header"><div class="section-title"><span></span>Fresh Fruits</div></div>
+    <div class="product-grid" id="fruitsGrid"></div>
+  </div>
+
+  <!-- VEGETABLES SECTION -->
+  <div id="section-vegetables" style="display:none;">
+    <div class="section-header"><div class="section-title"><span></span>Fresh Vegetables</div></div>
+    <div class="product-grid" id="vegGrid"></div>
+  </div>
+
+  <!-- ORDERS SECTION -->
+  <div id="section-orders" style="display:none;">
+    <div class="section-header"><div class="section-title"><span></span>My Orders</div></div>
+    <div id="ordersContent" style="background:var(--card-bg);border-radius:16px;padding:40px;text-align:center;box-shadow:var(--shadow);">
+      <div style="font-size:60px;margin-bottom:16px;">📦</div>
+      <h3 style="font-family:'Baloo 2',cursive;font-size:22px;margin-bottom:8px;">No Orders Yet</h3>
+      <p style="color:var(--text-soft);">Start shopping to see your orders here!</p>
+      <button class="btn-primary" onclick="showSection('fruits',null)" style="margin-top:20px;">Browse Products</button>
+    </div>
+  </div>
+
+  <!-- SELL SECTION -->
+  <div id="section-sell" style="display:none;">
+    <div style="background:linear-gradient(135deg,var(--green),var(--green-light));border-radius:20px;padding:40px;color:#fff;margin-bottom:32px;">
+      <h2 style="font-family:'Baloo 2',cursive;font-size:36px;margin-bottom:12px;">Grow Your Income 🌱</h2>
+      <p style="font-size:16px;opacity:0.9;max-width:600px;">Join 2.4 lakh farmers already selling on Mandi Bazaar. No commission for first 3 months. Zero setup cost.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><div class="feature-icon">📝</div><div class="feature-title">Register Free</div><div class="feature-desc">Quick registration with Aadhaar + bank account. Start selling in 24 hours.</div></div>
+      <div class="feature-card"><div class="feature-icon">💳</div><div class="feature-title">Instant Payments</div><div class="feature-desc">Payments directly to your bank via UPI/NEFT within 2 days of delivery.</div></div>
+      <div class="feature-card"><div class="feature-icon">📊</div><div class="feature-title">Price Analytics</div><div class="feature-desc">See demand forecasts, price trends, and best time to sell your produce.</div></div>
+      <div class="feature-card"><div class="feature-icon">🚚</div><div class="feature-title">Logistics Support</div><div class="feature-desc">We arrange pickup from your farm. You focus on growing, we handle delivery.</div></div>
+    </div>
+    <div style="text-align:center;margin-top:24px;">
+      <button class="btn-primary" style="background:var(--saffron);color:#fff;padding:16px 48px;font-size:18px;" onclick="openModal('sellerModal')">Register as Seller Now →</button>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Mandi<span style="color:#fff;">Bazaar</span></div>
+      <p>India's largest farm-fresh produce marketplace. Connecting farmers directly with consumers across the nation. Built for Bharat, by Bharat.</p>
+      <div style="margin-top:16px;display:flex;gap:10px;">
+        <span style="background:rgba(255,255,255,0.1);border-radius:8px;padding:6px 12px;font-size:12px;">📱 Android App</span>
+        <span style="background:rgba(255,255,255,0.1);border-radius:8px;padding:6px 12px;font-size:12px;">🍎 iOS App</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#">About Us</a>
+      <a href="#">How it Works</a>
+      <a href="#">Careers</a>
+      <a href="#">Press</a>
+      <a href="#">Blog</a>
+    </div>
+    <div class="footer-col">
+      <h4>For Farmers</h4>
+      <a href="#">Sell on Mandi</a>
+      <a href="#">Mandi Rates</a>
+      <a href="#">Crop Calendar</a>
+      <a href="#">Govt Schemes</a>
+      <a href="#">FPO Register</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="#">Help Center</a>
+      <a href="#">Track Order</a>
+      <a href="#">Return Policy</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Contact: 1800-XXX-XXXX</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Mandi Bazaar — Made with 🧡 for India's Farmers | Licensed under APEDA & AGMARK norms
+  </div>
+</footer>
+
+<!-- MODALS -->
+<!-- Login Modal -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')">✕</button>
+    <h2>👤 Login / Register</h2>
+    <div class="tabs" style="margin-bottom:20px;">
+      <div class="tab active">Login</div>
+      <div class="tab">Register</div>
+    </div>
+    <div class="form-group"><label>Mobile Number</label><input type="tel" placeholder="+91 98765 43210" /></div>
+    <div class="form-group"><label>OTP</label><input type="text" placeholder="Enter 6-digit OTP" /></div>
+    <button class="btn-submit">Login with OTP →</button>
+    <p style="text-align:center;font-size:13px;color:var(--text-soft);margin-top:16px;">By logging in, you agree to our Terms & Privacy Policy</p>
+  </div>
+</div>
+
+<!-- Seller Modal -->
+<div class="modal-overlay" id="sellerModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('sellerModal')">✕</button>
+    <h2>🌾 Register as Seller</h2>
+    <div class="form-group"><label>Full Name</label><input type="text" placeholder="Ramesh Kumar" /></div>
+    <div class="form-group"><label>Mobile</label><input type="tel" placeholder="+91 98765 43210" /></div>
+    <div class="form-group"><label>State</label>
+      <select>
+        <option>Select State</option>
+        <option>Uttar Pradesh</option><option>Maharashtra</option><option>Karnataka</option>
+        <option>Punjab</option><option>Haryana</option><option>Madhya Pradesh</option>
+        <option>Gujarat</option><option>Rajasthan</option><option>Andhra Pradesh</option>
+        <option>Tamil Nadu</option><option>West Bengal</option><option>Bihar</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Primary Produce</label><input type="text" placeholder="e.g. Tomato, Potato, Mango" /></div>
+    <div class="form-group"><label>Aadhaar Number</label><input type="text" placeholder="XXXX XXXX XXXX" /></div>
+    <button class="btn-submit" onclick="registerSeller()">Register Free →</button>
+  </div>
+</div>
+
+<!-- Location Modal -->
+<div class="modal-overlay" id="locationModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('locationModal')">✕</button>
+    <h2>📍 Select Your City</h2>
+    <div class="form-group"><label>Search City</label><input type="text" id="citySearch" placeholder="Type city name…" oninput="filterCities()" /></div>
+    <div id="cityList" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:300px;overflow-y:auto;"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== DATA =====================
+const products = [
+  {id:1,name:"Alphonso Mango",emoji:"🥭",cat:"fruit",origin:"Ratnagiri, MH",price:120,mrp:150,unit:"kg",badge:"organic"},
+  {id:2,name:"Tomato",emoji:"🍅",cat:"vegetable",origin:"Nasik, MH",price:28,mrp:40,unit:"kg",badge:"trending"},
+  {id:3,name:"Spinach",emoji:"🥬",cat:"leafy",origin:"Pune, MH",price:22,mrp:30,unit:"bunch",badge:""},
+  {id:4,name:"Banana",emoji:"🍌",cat:"fruit",origin:"Jalgaon, MH",price:45,mrp:60,unit:"dozen",badge:""},
+  {id:5,name:"Potato",emoji:"🥔",cat:"vegetable",origin:"Agra, UP",price:18,mrp:25,unit:"kg",badge:""},
+  {id:6,name:"Watermelon",emoji:"🍉",cat:"fruit",origin:"Kolhapur, MH",price:15,mrp:20,unit:"kg",badge:"seasonal"},
+  {id:7,name:"Onion",emoji:"🧅",cat:"vegetable",origin:"Lasalgaon, MH",price:32,mrp:45,unit:"kg",badge:"trending"},
+  {id:8,name:"Carrot",emoji:"🥕",cat:"vegetable",origin:"Ooty, TN",price:35,mrp:50,unit:"kg",badge:"organic"},
+  {id:9,name:"Green Chilli",emoji:"🌶️",cat:"exotic",origin:"Guntur, AP",price:60,mrp:80,unit:"kg",badge:""},
+  {id:10,name:"Papaya",emoji:"🍈",cat:"fruit",origin:"Varanasi, UP",price:25,mrp:35,unit:"kg",badge:""},
+  {id:11,name:"Cauliflower",emoji:"🥦",cat:"vegetable",origin:"Shimla, HP",price:40,mrp:55,unit:"piece",badge:""},
+  {id:12,name:"Guava",emoji:"🍐",cat:"fruit",origin:"Allahabad, UP",price:35,mrp:50,unit:"kg",badge:"organic"},
+  {id:13,name:"Bitter Gourd",emoji:"🥒",cat:"vegetable",origin:"Nashik, MH",price:42,mrp:55,unit:"kg",badge:""},
+  {id:14,name:"Sweet Corn",emoji:"🌽",cat:"vegetable",origin:"Coimbatore, TN",price:30,mrp:40,unit:"piece",badge:"seasonal"},
+  {id:15,name:"Pomegranate",emoji:"🍎",cat:"fruit",origin:"Solapur, MH",price:90,mrp:120,unit:"kg",badge:""},
+  {id:16,name:"Cashew",emoji:"🌰",cat:"dry",origin:"Goa",price:650,mrp:800,unit:"kg",badge:"premium"},
+];
+
+const mandiRates = [
+  {commodity:"Tomato",market:"Lasalgaon APMC",state:"Maharashtra",min:1200,max:2400,modal:1800,change:"+12%",updated:"2h ago",trend:"up"},
+  {commodity:"Onion",market:"Nasik",state:"Maharashtra",min:800,max:1600,modal:1200,change:"-5%",updated:"1h ago",trend:"down"},
+  {commodity:"Potato",market:"Agra",state:"Uttar Pradesh",min:600,max:1000,modal:800,change:"0%",updated:"3h ago",trend:"stable"},
+  {commodity:"Mango (Alphonso)",market:"Ratnagiri",state:"Maharashtra",min:8000,max:15000,modal:12000,change:"+8%",updated:"4h ago",trend:"up"},
+  {commodity:"Banana",market:"Jalgaon",state:"Maharashtra",min:800,max:1200,modal:1000,change:"-2%",updated:"2h ago",trend:"down"},
+  {commodity:"Watermelon",market:"Kolhapur",state:"Maharashtra",min:400,max:800,modal:600,change:"+4%",updated:"5h ago",trend:"up"},
+  {commodity:"Carrot",market:"Ooty",state:"Tamil Nadu",min:1200,max:2000,modal:1600,change:"-8%",updated:"2h ago",trend:"down"},
+  {commodity:"Green Chilli",market:"Guntur",state:"Andhra Pradesh",min:1500,max:3500,modal:2500,change:"+22%",updated:"1h ago",trend:"up"},
+  {commodity:"Cauliflower",market:"Shimla",state:"Himachal Pradesh",min:800,max:1500,modal:1100,change:"0%",updated:"6h ago",trend:"stable"},
+  {commodity:"Pomegranate",market:"Solapur",state:"Maharashtra",min:3000,max:6000,modal:4500,change:"+5%",updated:"3h ago",trend:"up"},
+];
+
+const sellers = [
+  {name:"Ramesh Patel Farms",emoji:"👨‍🌾",state:"Gujarat",rating:"4.9 ★★★★★",tags:["Mango","Banana","Papaya"],orders:"1200+"},
+  {name:"Kaveri Agro",emoji:"👩‍🌾",state:"Karnataka",rating:"4.8 ★★★★★",tags:["Tomato","Onion","Potato"],orders:"980+"},
+  {name:"Punjab Fresh",emoji:"🌾",state:"Punjab",rating:"4.7 ★★★★☆",tags:["Wheat","Mustard","Cauliflower"],orders:"750+"},
+  {name:"Deccan Organics",emoji:"🌿",state:"Andhra Pradesh",rating:"4.9 ★★★★★",tags:["Organic","Chilli","Turmeric"],orders:"2100+"},
+  {name:"Konkan Fruits",emoji:"🥭",state:"Maharashtra",rating:"4.8 ★★★★★",tags:["Alphonso","Cashew","Jackfruit"],orders:"3400+"},
+  {name:"Hills Garden",emoji:"🏔️",state:"Himachal Pradesh",rating:"4.6 ★★★★☆",tags:["Apple","Apricot","Plum"],orders:"560+"},
+];
+
+const cities = ["Delhi","Mumbai","Bengaluru","Hyderabad","Chennai","Kolkata","Pune","Ahmedabad","Jaipur","Lucknow","Bhubaneswar","Patna","Bhopal","Indore","Nagpur","Surat","Coimbatore","Visakhapatnam","Kochi","Chandigarh"];
+
+// ===================== STATE =====================
+let cart = [];
+let currentSection = 'home';
+
+// ===================== RENDER PRODUCTS =====================
+function renderProducts(items, containerId) {
+  const grid = document.getElementById(containerId);
+  if (!grid) return;
+  grid.innerHTML = items.map(p => `
+    <div class="product-card" onclick="">
+      ${p.badge ? `<div class="product-badge ${p.badge === 'organic' ? 'organic' : p.badge === 'trending' ? 'trending' : ''}">${p.badge.toUpperCase()}</div>` : ''}
+      <div class="product-img">${p.emoji}</div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-origin">📍 ${p.origin}</div>
+        <div class="product-price">
+          ₹${p.price}<small>/${p.unit}</small>
+          <span class="mrp">₹${p.mrp}</span>
+        </div>
+        <button class="add-btn" onclick="addToCart(${p.id})">+ Add to Cart</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderMandiTable(data) {
+  const tbody = document.getElementById('mandiTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = data.map(r => `
+    <tr>
+      <td><strong>${r.commodity}</strong></td>
+      <td>${r.market}</td>
+      <td>${r.state}</td>
+      <td>₹${r.min.toLocaleString()}</td>
+      <td>₹${r.max.toLocaleString()}</td>
+      <td><strong>₹${r.modal.toLocaleString()}</strong></td>
+      <td class="${r.trend === 'up' ? 'price-up' : r.trend === 'down' ? 'price-down' : 'price-stable'}">
+        ${r.trend === 'up' ? '↑' : r.trend === 'down' ? '↓' : '→'} ${r.change}
+      </td>
+      <td style="color:var(--text-soft)">${r.updated}</td>
+    </tr>
+  `).join('');
+}
+
+function renderSellers() {
+  const grid = document.getElementById('sellerGrid');
+  if (!grid) return;
+  grid.innerHTML = sellers.map(s => `
+    <div class="seller-card">
+      <div class="seller-header">
+        <div class="seller-avatar">${s.emoji}</div>
+        <div>
+          <div class="seller-name">${s.name}</div>
+          <div class="seller-loc">📍 ${s.state}</div>
+          <div class="seller-rating">${s.rating}</div>
+        </div>
+      </div>
+      <div class="seller-tags">${s.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      <p style="font-size:13px;color:var(--text-soft);margin-top:10px;">📦 ${s.orders} orders delivered</p>
+      <button class="add-btn" style="margin-top:10px;" onclick="showToast('Message sent to ${s.name}!')">Contact Seller</button>
+    </div>
+  `).join('');
+}
+
+function renderCityList() {
+  const div = document.getElementById('cityList');
+  div.innerHTML = cities.map(c => `
+    <button class="state-btn" onclick="selectCity('${c}')">${c}</button>
+  `).join('');
+}
+
+// ===================== CART =====================
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const existing = cart.find(x => x.id === id);
+  if (existing) existing.qty++;
+  else cart.push({...p, qty: 1});
+  updateCart();
+  showToast(`✅ ${p.name} added to cart!`);
+}
+
+function updateCart() {
+  document.getElementById('cartCount').textContent = cart.reduce((s, x) => s + x.qty, 0);
+  const itemsDiv = document.getElementById('cartItems');
+  const totalDiv = document.getElementById('cartTotal');
+  if (cart.length === 0) {
+    itemsDiv.innerHTML = '<p style="color:var(--text-soft);text-align:center;padding:20px;">Cart is empty. Start adding fresh produce!</p>';
+    totalDiv.style.display = 'none';
+    return;
+  }
+  itemsDiv.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-emoji">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">₹${item.price * item.qty}</div>
+      </div>
+      <div class="qty-controls">
+        <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+        <strong>${item.qty}</strong>
+        <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+      </div>
+    </div>
+  `).join('');
+  const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+  totalDiv.style.display = 'block';
+  document.getElementById('totalAmt').textContent = '₹' + total.toLocaleString();
+}
+
+function changeQty(id, delta) {
+  const idx = cart.findIndex(x => x.id === id);
+  if (idx === -1) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  updateCart();
+}
+
+function toggleCart() {
+  document.getElementById('cartDrawer').classList.toggle('open');
+}
+
+function checkout() {
+  cart = [];
+  updateCart();
+  toggleCart();
+  showSection('orders', null);
+  document.getElementById('ordersContent').innerHTML = `
+    <div style="font-size:60px;margin-bottom:16px;">✅</div>
+    <h3 style="font-family:'Baloo 2',cursive;font-size:22px;margin-bottom:8px;color:var(--green);">Order Placed Successfully!</h3>
+    <p style="color:var(--text-soft);">Your fresh produce will arrive in 4–8 hours. Order #MDB${Math.floor(Math.random()*100000)}</p>
+  `;
+  showToast('🎉 Order placed successfully!');
+}
+
+// ===================== NAVIGATION =====================
+function showSection(name, linkEl) {
+  document.querySelectorAll('[id^="section-"]').forEach(s => s.style.display = 'none');
+  const el = document.getElementById('section-' + name);
+  if (el) el.style.display = 'block';
+  currentSection = name;
+  document.querySelectorAll('.nav-inner a').forEach(a => a.classList.remove('active'));
+  if (linkEl) linkEl.classList.add('active');
+  if (name === 'mandi') renderMandiTable(mandiRates);
+  if (name === 'sellers') renderSellers();
+  if (name === 'fruits') renderProducts(products.filter(p => p.cat === 'fruit'), 'fruitsGrid');
+  if (name === 'vegetables') renderProducts(products.filter(p => p.cat === 'vegetable'), 'vegGrid');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ===================== FILTER =====================
+function filterCat(cat, el) {
+  document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  const filtered = cat === 'all' ? products : products.filter(p => p.cat === cat);
+  renderProducts(filtered, 'productGrid');
+}
+
+function filterState(state, el) {
+  document.querySelectorAll('.state-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  const filtered = state === 'all' ? mandiRates :
+    mandiRates.filter(r => {
+      const map = {UP:'Uttar Pradesh',MH:'Maharashtra',KA:'Karnataka',AP:'Andhra Pradesh',MP:'Madhya Pradesh',RJ:'Rajasthan',GJ:'Gujarat'};
+      return r.state === (map[state] || state);
+    });
+  renderMandiTable(filtered);
+}
+
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ===================== SEARCH =====================
+function liveSearch() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  if (!q) { renderProducts(products, 'productGrid'); return; }
+  const filtered = products.filter(p => p.name.toLowerCase().includes(q) || p.origin.toLowerCase().includes(q));
+  renderProducts(filtered, 'productGrid');
+}
+
+function doSearch() { liveSearch(); }
+
+// ===================== MODALS =====================
+function openModal(id) { document.getElementById(id).classList.add('open'); renderCityList(); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
+
+function selectCity(city) {
+  document.getElementById('cityName').textContent = city;
+  document.getElementById('weatherCity').textContent = '📍 ' + city + ', India';
+  closeModal('locationModal');
+  showToast('📍 Location set to ' + city);
+}
+
+function filterCities() {
+  const q = document.getElementById('citySearch').value.toLowerCase();
+  const filtered = cities.filter(c => c.toLowerCase().includes(q));
+  document.getElementById('cityList').innerHTML = filtered.map(c => `<button class="state-btn" onclick="selectCity('${c}')">${c}</button>`).join('');
+}
+
+function registerSeller() {
+  closeModal('sellerModal');
+  showToast('🎉 Seller registration submitted! We\'ll contact you within 24 hours.');
+}
+
+// ===================== TOAST =====================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ===================== INIT =====================
+renderProducts(products, 'productGrid');
+</script>
+</body>
+</html>
